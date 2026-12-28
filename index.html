@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Notes Desk · your notes, answered by an agent in your browser</title>
+    <meta name="description" content="Notes Desk: keep notes and tasks in your browser, and ask an assistant that answers only from your notes, adds notes and tasks, and marks tasks done. The assistant runs in your browser with the AI model and key you choose.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="agent-manifest" href="agent-manifest.json">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./">Notes <span>Desk</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#notes">Notes</a>
+        <a href="#tasks">Tasks</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#assistant">Ask your notes</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">An open agentic website</p>
+        <h1 id="welcome">Ask your own notes. Let an agent keep your task list.</h1>
+        <p>Notes Desk is a small notebook with a task list. Its assistant answers questions from the notes on this page, finds what you wrote, adds notes and tasks, and marks tasks done. It runs in your browser, on the AI model and key you choose in its settings.</p>
+        <p class="demo-note" id="storage-note">Your notes and tasks are saved only in this browser, on this device. The sample notebook below is made up for this demo.</p>
+      </section>
+
+      <div class="desk-layout">
+        <section id="notes" aria-labelledby="notes-heading">
+          <div class="section-heading">
+            <h2 id="notes-heading">Notes</h2>
+            <p id="notes-count" class="count"></p>
+          </div>
+          <form id="search-form" class="search-form" role="search">
+            <label for="search-input">Search notes</label>
+            <div class="row">
+              <input id="search-input" name="query" type="search" maxlength="100" placeholder="e.g. budget, watering, seed swap">
+              <button type="submit">Search</button>
+              <button type="button" id="search-clear" class="quiet">Show all</button>
+            </div>
+          </form>
+          <p id="search-status" role="status"></p>
+          <ul id="notes-list" class="notes-list" aria-label="Notes"></ul>
+          <noscript>Please enable JavaScript to use the notebook and the assistant.</noscript>
+
+          <details class="add-panel" id="add-note-panel">
+            <summary>Add a note</summary>
+            <form id="note-form">
+              <label for="note-title">Title</label>
+              <input id="note-title" name="title" maxlength="80" required>
+              <label for="note-body">Note</label>
+              <textarea id="note-body" name="body" maxlength="2000" rows="4" required></textarea>
+              <label for="note-tags">Tags (optional, separated by commas)</label>
+              <input id="note-tags" name="tags" maxlength="120" placeholder="e.g. budget, plants">
+              <button type="submit">Save note</button>
+              <p id="note-form-status" role="status"></p>
+            </form>
+          </details>
+        </section>
+
+        <section id="tasks" class="tasks" aria-labelledby="tasks-heading">
+          <div class="section-heading">
+            <h2 id="tasks-heading">Tasks</h2>
+            <p id="tasks-count" class="count"></p>
+          </div>
+          <ul id="tasks-list" class="tasks-list" aria-label="Tasks"></ul>
+          <form id="task-form" class="task-form">
+            <label for="task-title">New task</label>
+            <input id="task-title" name="title" maxlength="120" required placeholder="e.g. Buy compost">
+            <label for="task-note">From note (optional)</label>
+            <select id="task-note" name="noteId"><option value="">No note</option></select>
+            <button type="submit">Add task</button>
+            <p id="task-form-status" role="status"></p>
+          </form>
+          <div class="task-tools">
+            <button type="button" id="clear-completed" class="quiet">Clear completed tasks</button>
+            <button type="button" id="restore-sample" class="quiet">Restore the sample notebook</button>
+          </div>
+          <p id="tasks-status" role="status"></p>
+        </section>
+      </div>
+
+      <section id="privacy" class="privacy" aria-labelledby="privacy-heading">
+        <h2 id="privacy-heading">Where your notes go</h2>
+        <ul id="privacy-facts">
+          <li>Your notes and tasks stay in this browser's storage on this device. Notes Desk has no server and no account.</li>
+          <li>When you ask the assistant something, your message and the notes it reads go to the AI provider you choose in its settings, using your own key. Notes Desk does not pay for or see those calls.</li>
+          <li>Other agentic websites can call this site's assistant. They can read only the sample notebook and this page's facts, never the notes or tasks you saved.</li>
+        </ul>
+        <p id="network-facts">Agent network: <a href="notes_desk.network.json">notes_desk.network.json</a> · Manifest: <a href="agent-manifest.json">agent-manifest.json</a> · Source: <a href="https://github.com/midnghtsapphire/notes-desk">github.com/midnghtsapphire/notes-desk</a></p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask your notes</h2>
+        <p>Ask what your notes say, find notes by topic, add a note or a task, or mark a task done. Clearing completed tasks always asks you first.</p>
+        <p class="assistant-note">Your messages and the notes the assistant reads go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+    <footer>Notes Desk · An open agentic website for the Open Agentic Web Challenge · <a href="https://github.com/midnghtsapphire/notes-desk">Source on GitHub</a></footer>
+  </body>
+</html>

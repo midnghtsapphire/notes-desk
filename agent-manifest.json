@@ -1,0 +1,85 @@
+{
+  "brand": "Notes Desk Assistant",
+  "networks": [
+    {
+      "name": "notes_desk",
+      "front_man": "notes_desk_assistant",
+      "hocon": "./notes_desk.network.json",
+      "description": "Ask what your notes say, find notes by topic, add notes and tasks, and mark tasks done.",
+      "tags": [
+        "agentified-website",
+        "notes",
+        "tasks",
+        "personal-knowledge"
+      ],
+      "sample_queries": [
+        "When and where is the community garden kickoff, and what should I bring?",
+        "Which notes mention the budget, and how much is still to pay?",
+        "Add a task to ask the library about the meeting room, from the seed swap note.",
+        "Mark the task to print the watering rota as done.",
+        "Clear my completed tasks.",
+        "Email my notes to Rosa."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "notes_desk",
+    "front_man": "notes_desk_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f4f8f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "notes_desk",
+        "front_man": "notes_desk_assistant",
+        "aliases": [
+          "notes_desk",
+          "notes_desk_assistant"
+        ],
+        "url": "notes_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_notebook_state",
+      "search_notes",
+      "add_note",
+      "add_task",
+      "set_task_done",
+      "clear_completed_tasks"
+    ]
+  }
+}

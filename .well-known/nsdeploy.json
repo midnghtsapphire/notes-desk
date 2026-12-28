@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "notes_desk",
+      "front_man": "notes_desk_assistant",
+      "aliases": [
+        "notes_desk",
+        "notes_desk_assistant"
+      ],
+      "url": "notes_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
